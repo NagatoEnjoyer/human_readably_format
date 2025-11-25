@@ -25,15 +25,14 @@ public class TimeFormatter {
         final int DAY_IN_SECONDS = 24*HOUR_IN_SECONDS; //86400
         final int YEAR_IN_SECONDS = 365*DAY_IN_SECONDS;//31536000
 
-        //seconds = 95356262
-        long years = seconds/YEAR_IN_SECONDS; //year = 3
-        long remainingSeconds = seconds%YEAR_IN_SECONDS; //remaining = 748262
-        long days = remainingSeconds/DAY_IN_SECONDS; //days = 8
-        remainingSeconds = remainingSeconds%DAY_IN_SECONDS; //remaining = 57062
-        long hours = remainingSeconds/HOUR_IN_SECONDS; //hours = 15
-        remainingSeconds = remainingSeconds%HOUR_IN_SECONDS; //remaining = 3062
-        long minutes = remainingSeconds/MINUTE_IN_SECONDS; //minutes = 51
-        long secs = remainingSeconds%MINUTE_IN_SECONDS; // secs = 2
+        long years = seconds/YEAR_IN_SECONDS;
+        long remainingSeconds = seconds%YEAR_IN_SECONDS;
+        long days = remainingSeconds/DAY_IN_SECONDS;
+        remainingSeconds = remainingSeconds%DAY_IN_SECONDS;
+        long hours = remainingSeconds/HOUR_IN_SECONDS;
+        remainingSeconds = remainingSeconds%HOUR_IN_SECONDS;
+        long minutes = remainingSeconds/MINUTE_IN_SECONDS;
+        long secs = remainingSeconds%MINUTE_IN_SECONDS;
 
         List<String> parts = new ArrayList<>();
 
@@ -127,12 +126,10 @@ public class TimeFormatter {
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
         server.createContext("/", new TimeHandler());
 
-        server.setExecutor(null); // Default executor
+        server.setExecutor(null);
         System.out.println("Server started!");
         System.out.println("Open http://localhost:" + port + " in your browser.");
         server.start();
-
-        //System.out.println(formatDuration(-60));
 
     }
 }
